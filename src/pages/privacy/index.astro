@@ -22,7 +22,7 @@ import { withBase } from '@/lib/paths';
  * changed, not the date of the last deploy. Change it when the text changes,
  * and say what changed in the section that promises exactly that.
  */
-const LAST_UPDATED = '19 September 2026';
+const LAST_UPDATED = '24 December 2026';
 
 // Named here rather than inline so the two places it appears cannot drift.
 const SUPPORT_EMAIL = 'support@refresh.health';
@@ -30,7 +30,7 @@ const SUPPORT_EMAIL = 'support@refresh.health';
 
 <BaseLayout
   title="Privacy Policy — Refresh Health"
-  description="What Refresh Health does with information about you: what the patient app sends, what is stored, where it is held, how long it is kept, and how to ask for it."
+  description="What Refresh Health does with information about you: what the patient app and the staff app send, what is stored, who processes it, where it is held, how long it is kept, and how to ask for it."
   pageStylesheet={withBase('/assets/css/privacy.css')}
 >
 
@@ -66,8 +66,8 @@ const SUPPORT_EMAIL = 'support@refresh.health';
           <td>Refresh Health. This policy governs it.</td>
         </tr>
         <tr>
-          <td><strong>The clinical platform and the patient app</strong></td>
-          <td>Your medical record, your measurements, and the app your practice connects to your chart.</td>
+          <td><strong>The clinical platform and its two apps</strong></td>
+          <td>Your medical record and your measurements; the patient app (<em>Refresh Health</em>) your practice connects to your chart; and the staff app (<em>Refresh Provider</em>) your practice&rsquo;s clinicians and front desk use.</td>
           <td>Your healthcare practice. We hold that information for them and act only on their instructions.</td>
         </tr>
       </tbody>
@@ -112,30 +112,41 @@ const SUPPORT_EMAIL = 'support@refresh.health';
 
     <h2>What the patient app sends us</h2>
 
-    <p>When you record a measurement in the app &mdash; a blood pressure, a
-      weight, a blood glucose, an oxygen level or a heart rate &mdash; the app sends:</p>
+    <p>When a measurement reaches the app &mdash; typed in, read from Apple
+      Health or Health Connect, spoken, or photographed &mdash; the app sends:</p>
 
     <ul>
       <li>the kind of measurement, and its number or numbers</li>
       <li>the unit it was measured in</li>
-      <li>the date and time you took it</li>
+      <li>the date and time it was taken, and your phone&rsquo;s time zone
+        (not your location)</li>
+      <li>the name of the device or app it came from, such as a blood pressure cuff</li>
     </ul>
 
-    <p>That is all of it. The app does not attach your name, your date of birth
-      or anything else to a measurement: whose reading it is comes from your
-      sign-in, not from the message itself.</p>
+    <p>It also sends your answers to any questionnaire or care-program task your
+      practice gives you, and your phone&rsquo;s name (for example
+      &ldquo;Avery&rsquo;s iPhone&rdquo;), so that your practice can tell which
+      phone is connected.</p>
+
+    <p>The app does not ask for your name, address or other contact details:
+      your practice already holds them. A measurement does not carry your name;
+      whose reading it is comes from your sign-in, not from the message itself.</p>
 
     <h2>Apple Health and Health Connect</h2>
 
-    <p><strong>The app reads health measurements from Apple Health (on iPhone)
-      and Health Connect (on Android)</strong>, so that readings you have already
-      taken &mdash; on a blood pressure cuff, a scale, an oximeter or a glucose
-      meter that writes to your phone &mdash; can reach your practice without you
-      typing them in again.</p>
+    <p><strong>The app reads health and fitness measurements from Apple Health
+      (on iPhone) and Health Connect (on Android)</strong>, so that readings you
+      have already taken &mdash; on a blood pressure cuff, a scale, an oximeter, a
+      glucose meter or a watch that writes to your phone &mdash; can reach your
+      practice without you typing them in again.</p>
 
-    <p>It reads the kinds of measurement this service is for: blood pressure,
-      weight, blood glucose, oxygen saturation and heart rate. It does not read
-      your whole health record, and it does not write to it.</p>
+    <p>It reads only measurements your practice may monitor: blood pressure,
+      heart rate and heart rhythm measures, oxygen saturation and breathing rate,
+      weight and body measurements, body temperature, blood glucose, sleep, and
+      activity and walking measures such as steps, distance and exercise time.
+      You choose which of these to allow. It does not read the rest of your
+      health record, and <strong>it never writes to or changes anything in Apple
+      Health or Health Connect</strong>.</p>
 
     <p>This happens only after you have given permission on the phone itself, and
       you can withdraw that permission at any time in your phone&rsquo;s settings
@@ -146,20 +157,119 @@ const SUPPORT_EMAIL = 'support@refresh.health';
 
     <p>Health information read from your phone is used only to place it in your
       medical record for your practice. <strong>It is never used for advertising,
-      marketing, or any form of data mining</strong>, by us or by anybody else.</p>
+      marketing, or any form of data mining</strong>, and it is never sold. It is
+      shared with nobody but your practice, apart from the service providers
+      listed below that process it for us.</p>
 
-    <h2>Other companies whose software is inside the app</h2>
+    <h2>Camera, microphone and speech in the patient app</h2>
 
-    <p>The app uses <strong>AWS AppSync</strong>, a service of Amazon Web
-      Services, to communicate with our servers. Amazon processes that traffic on
-      our behalf under contract and does not use it for its own purposes.</p>
+    <ul>
+      <li><strong>Camera.</strong> To scan the code your practice shows you when
+        you connect your phone, and to photograph a device&rsquo;s screen if you
+        send a reading that way. That photo goes to your practice with the
+        reading and is kept with it.</li>
+      <li><strong>Reading a photo with AI.</strong> If your practice has turned
+        on AI features, the photo of your device&rsquo;s screen is sent to
+        <strong>Google Gemini</strong> to suggest the numbers it shows. The
+        suggestion is only a suggestion: you check it, correct it if needed, and
+        nothing is added to your record until you confirm it. If your practice
+        has not turned on AI features, the photo is not sent anywhere and you
+        type the numbers yourself.</li>
+      <li><strong>Microphone and speech recognition.</strong> So you can say a
+        reading out loud instead of typing it. Your voice is turned into numbers
+        <strong>on the phone</strong>; the sound is never sent to us or to
+        anybody else.</li>
+      <li><strong>Video visits.</strong> If your practice offers you a video
+        visit, the camera and microphone are used for it only after you choose to
+        join. Video visits are live and are not recorded.</li>
+    </ul>
 
-    <p>There is no advertising software in the app, and nothing in it profiles you.</p>
+    <h2>Notifications from the patient app</h2>
 
-    <h2>What the app shows you</h2>
+    <p>The only notification the patient app sends is to tell you that a video
+      visit your practice has offered is ready. On iPhone it asks your permission
+      only when that first happens. You can say no, or turn notifications off
+      later in your phone&rsquo;s settings. A notification carries no medical
+      details.</p>
 
-    <p>The app receives the name of your practice and your own initials. It is
-      not sent your full name, your date of birth or your address.</p>
+    <h2>What the patient app shows you</h2>
+
+    <p>The app receives what it shows you: your practice&rsquo;s name, your
+      readings and how they are trending, and the care plan and tasks your
+      practice has set for you.</p>
+
+    <h2>The staff app</h2>
+
+    <p><strong>Refresh Provider</strong> is the app your practice&rsquo;s
+      clinicians and front-desk staff use. It is for people who work at a
+      practice, and only an account the practice has created can sign in to it.
+      What it handles belongs to the practice, like everything else in the
+      record.</p>
+
+    <ul>
+      <li><strong>The staff member&rsquo;s own details.</strong> Their name and
+        email address, used to sign them in, and an identifier for their phone.
+        Unlocking the app with Face ID or the phone&rsquo;s fingerprint or face
+        check, where they turn it on, happens on the phone itself; we never
+        receive a face or a fingerprint.</li>
+      <li><strong>Patients&rsquo; information.</strong> What the staff member
+        enters or records: patient details, visit notes, orders, answers to
+        monitoring and heart-rhythm alerts, and charges and receipts at checkout.</li>
+      <li><strong>Photographs of papers</strong> a patient hands over at the
+        desk, which are filed into the record.</li>
+      <li><strong>Recording a visit.</strong> A clinician can record a visit so
+        that a draft note is written for them. The app asks for the
+        patient&rsquo;s consent first and records it; if the patient declines,
+        nothing is recorded, and if they withdraw consent, the recording is
+        deleted. The recording is sent to our servers and from there, depending on
+        the practice&rsquo;s setting, to <strong>Deepgram</strong> or to
+        <strong>Google Gemini</strong> to be turned into text, or to a computer
+        at the practice itself. The draft note is written by Google Gemini, and
+        the clinician checks and corrects it before it becomes part of the record.
+        <strong>Visit recordings and their transcripts are deleted from our
+        storage after seven days.</strong></li>
+      <li><strong>Dictation.</strong> A clinician can dictate into a note. The
+        words are turned into text by Google Gemini or by a computer at the
+        practice, depending on the practice&rsquo;s setting.</li>
+      <li><strong>Asking the AI assistant.</strong> If the practice has turned on
+        AI features, a clinician can ask the assistant about a patient &mdash; for
+        example, to read a heart-rhythm strip. The parts of the record the question
+        needs are sent to Google Gemini to produce an answer. The answer supports
+        the clinician; it is not a diagnosis, and it decides nothing on its own.</li>
+      <li><strong>Notifications.</strong> The staff app sends time-sensitive
+        notifications about urgent alerts. A notification carries no patient name
+        and no medical details; the app fetches the alert from our servers once
+        the staff member has signed in.</li>
+    </ul>
+
+    <p>The staff app uses the camera to scan a sign-in code shown on the web and
+      to photograph papers, and the camera and microphone for visit recordings,
+      dictation and, where the practice offers them, live video visits, which are
+      not recorded.</p>
+
+    <h2>AI features, and when they are off</h2>
+
+    <p>Every AI and transcription feature described here &mdash; reading a
+      photo, transcribing a recording or a dictation, writing a draft note,
+      answering a clinician&rsquo;s question &mdash; is a setting the practice
+      chooses. Where the practice has not chosen it, nothing is sent to Google
+      Gemini or Deepgram for it. Nothing an AI feature suggests enters a medical
+      record until a person has checked it.</p>
+
+    <h2>Other companies whose software is inside the apps</h2>
+
+    <p>The iPhone apps talk only to our own servers. They contain no advertising
+      software and no analytics software, and nothing in them profiles you or
+      tracks you across other companies&rsquo; apps or websites.</p>
+
+    <p>On Android, the apps also use Google Play services: Firebase Cloud
+      Messaging to deliver notifications, and Google&rsquo;s code-scanning
+      components to read the code shown when a phone is connected. Google may
+      collect information about how those components themselves are working.
+      The Android patient app also uses <strong>AWS AppSync</strong>, a service
+      of Amazon Web Services, to communicate with our servers; Amazon processes
+      that traffic on our behalf under contract and does not use it for its own
+      purposes.</p>
 
     <h2>How your phone is recognised</h2>
 
@@ -185,8 +295,10 @@ const SUPPORT_EMAIL = 'support@refresh.health';
     <h2>Where your information is kept</h2>
 
     <p>Your information is held on servers we operate at <strong>Amazon Web
-      Services in Northern Virginia, United States</strong>. It stays in the
-      United States.</p>
+      Services in Northern Virginia, United States</strong>, and it is stored
+      there. When a feature the practice has chosen sends part of it to Google
+      Gemini or Deepgram, they process that part to produce the result, as
+      described above, and it is otherwise stored nowhere else.</p>
 
     <p>Amazon acts as our sub-processor under a written agreement: it stores and
       moves the information and makes no use of it. Information is encrypted
@@ -202,15 +314,23 @@ const SUPPORT_EMAIL = 'support@refresh.health';
         <tr><td>Your healthcare practice</td><td>They are treating you. Your measurements appear in your medical record.</td></tr>
         <tr><td>Refresh Health</td><td>We run the software for them, on their instructions.</td></tr>
         <tr><td>Amazon Web Services</td><td>They host our servers, in the United States, and make no use of what is on them.</td></tr>
-        <tr><td>Formspree</td><td>They deliver messages sent through the contact form on this website. They receive nothing from the app.</td></tr>
+        <tr><td>Google (Gemini)</td><td>Only where the practice has turned the feature on: reading a photo of a device&rsquo;s screen, transcribing a visit recording or a dictation, writing a draft note, and answering a clinician&rsquo;s question. Google processes what it is sent to produce that result for us.</td></tr>
+        <tr><td>Deepgram</td><td>Only where the practice has chosen it: turning a visit recording into text.</td></tr>
+        <tr><td>Apple and Google notification services</td><td>They deliver the apps&rsquo; notifications to the phone. A notification carries no medical details.</td></tr>
+        <tr><td>Formspree</td><td>They deliver messages sent through the contact form on this website. They receive nothing from the apps.</td></tr>
         <tr><td><strong>Anyone else</strong></td><td><strong>No one</strong>, except where the law compels us. Your health information is never sold, rented, or used for advertising.</td></tr>
       </tbody>
     </table>
 
     <h2>How long it is kept</h2>
 
-    <p>Your measurements form part of your medical record, and your practice
-      keeps that record for as long as the law requires them to.</p>
+    <p>Your measurements, and the photos sent with them, form part of your
+      medical record, and your practice keeps that record for as long as the law
+      requires them to.</p>
+
+    <p>Visit recordings, and the transcripts made from them, are deleted from our
+      storage after <strong>seven days</strong>. The note the clinician signs
+      stays in the record.</p>
 
     <p>The sign-in and access records described above are kept for <strong>six
       years</strong>, which is the period United States health privacy rules
@@ -225,9 +345,10 @@ const SUPPORT_EMAIL = 'support@refresh.health';
       <li><strong>Correct</strong> anything that is wrong</li>
       <li><strong>Delete</strong> information, where the law allows &mdash; a
         medical record usually cannot be deleted while a legal duty to keep it applies</li>
-      <li><strong>Disconnect your phone</strong>, at any time, by asking your practice</li>
+      <li><strong>Close your account</strong>, as described below</li>
       <li><strong>Withdraw permission</strong> for the app to read Apple Health or
-        Health Connect, in your phone&rsquo;s own settings</li>
+        Health Connect, or to use the camera, microphone or notifications, in your
+        phone&rsquo;s own settings</li>
       <li><strong>Complain</strong> &mdash; to us, to your practice, or to your
         country&rsquo;s data protection authority</li>
     </ul>
@@ -235,6 +356,32 @@ const SUPPORT_EMAIL = 'support@refresh.health';
     <p>Ask your practice first, since they hold your record. You can also write to
       us at <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> and we will
       help. We answer requests within thirty days.</p>
+
+    <h2>Closing your account</h2>
+
+    <p>Neither app lets you create an account. Accounts are created by your
+      healthcare practice: a patient&rsquo;s when the practice connects their
+      phone, and a staff member&rsquo;s when the practice adds them.</p>
+
+    <ul>
+      <li><strong>Patients.</strong> To stop the app at once, tap
+        <strong>Disconnect this phone</strong> in the app. That ends the
+        phone&rsquo;s connection to your record and deletes from the phone what
+        it was holding. To close your account altogether, ask your practice, or
+        write to <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> from any
+        address and we will pass your request to your practice and help them
+        carry it out.</li>
+      <li><strong>Staff.</strong> Ask your practice&rsquo;s administrator to
+        close your account, or write to
+        <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. Signing out of
+        the app removes your sign-in from that phone.</li>
+    </ul>
+
+    <p>Closing an account stops it signing in. What was recorded in a patient&rsquo;s medical record while it
+      was open stays in that record for as long as the law requires the practice
+      to keep it, and the access records described above are kept for six years.
+      We confirm in writing when a closure is done, within thirty days of the
+      request.</p>
 
     <h2>State privacy rights</h2>
 
@@ -258,15 +405,26 @@ const SUPPORT_EMAIL = 'support@refresh.health';
 
     <h2>Children</h2>
 
-    <p>This app is given to a patient by their healthcare practice. Where the
-      patient is a child, the practice arranges access with a parent or guardian,
-      and the same protections in this policy apply.</p>
+    <p>Neither app is directed to children, and neither is meant for a child to
+      use alone. We do not knowingly collect information directly from a child
+      under thirteen. Where a patient is a child, their practice arranges access
+      with a parent or guardian, and the same protections in this policy apply.
+      If you believe a child has given us information without that, write to
+      <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> and we will deal
+      with it.</p>
 
     <h2>Changes to this policy</h2>
 
     <p>If this policy changes in a way that affects you, we will update the date
       at the top and say what changed. The previous version stays available on
       request.</p>
+
+    <p><strong>24 December 2026:</strong> added the staff app; visit recording,
+      dictation and the AI features, and the companies that process them
+      (Google Gemini and Deepgram); the patient app&rsquo;s photo reading,
+      camera, microphone and notifications; the full list of measurements read
+      from Apple Health and Health Connect; how to close an account; and that
+      the apps are not directed to children.</p>
 
     <h2>Contact</h2>
 
