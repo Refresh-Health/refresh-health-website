@@ -158,8 +158,12 @@ const SUPPORT_EMAIL = 'support@refresh.health';
     <p>Health information read from your phone is used only to place it in your
       medical record for your practice. <strong>It is never used for advertising,
       marketing, or any form of data mining</strong>, and it is never sold. It is
-      shared with nobody but your practice, apart from the service providers
-      listed below that process it for us.</p>
+      shared with nobody but your practice, except where the law compels us.
+      Once a reading is in your record, it is part of what your practice&rsquo;s
+      clinicians work with; if your practice has turned on AI features, the parts
+      of your record a clinician&rsquo;s question needs, which can include those
+      readings, are processed by Google Gemini as our service provider, as
+      described below.</p>
 
     <h2>Camera, microphone and speech in the patient app</h2>
 
@@ -179,18 +183,12 @@ const SUPPORT_EMAIL = 'support@refresh.health';
         reading out loud instead of typing it. Your voice is turned into numbers
         <strong>on the phone</strong>; the sound is never sent to us or to
         anybody else.</li>
-      <li><strong>Video visits.</strong> If your practice offers you a video
-        visit, the camera and microphone are used for it only after you choose to
-        join. Video visits are live and are not recorded.</li>
     </ul>
 
     <h2>Notifications from the patient app</h2>
 
-    <p>The only notification the patient app sends is to tell you that a video
-      visit your practice has offered is ready. On iPhone it asks your permission
-      only when that first happens. You can say no, or turn notifications off
-      later in your phone&rsquo;s settings. A notification carries no medical
-      details.</p>
+    <p>This version of the patient app sends no notifications and does not ask
+      to.</p>
 
     <h2>What the patient app shows you</h2>
 
@@ -208,13 +206,17 @@ const SUPPORT_EMAIL = 'support@refresh.health';
 
     <ul>
       <li><strong>The staff member&rsquo;s own details.</strong> Their name and
-        email address, used to sign them in, and an identifier for their phone.
+        email address, used to sign them in; an identifier for their phone; and
+        the phone&rsquo;s name, used as its label.
         Unlocking the app with Face ID or the phone&rsquo;s fingerprint or face
         check, where they turn it on, happens on the phone itself; we never
         receive a face or a fingerprint.</li>
       <li><strong>Patients&rsquo; information.</strong> What the staff member
-        enters or records: patient details, visit notes, orders, answers to
-        monitoring and heart-rhythm alerts, and charges and receipts at checkout.</li>
+        enters or records: patients&rsquo; demographic and contact details
+        (including phone number, address and, where the practice records it,
+        sexual orientation), visit notes, orders, answers to monitoring and
+        heart-rhythm alerts, and the amounts charged and receipts issued at
+        checkout.</li>
       <li><strong>Photographs of papers</strong> a patient hands over at the
         desk, which are filed into the record.</li>
       <li><strong>Recording a visit.</strong> A clinician can record a visit so
@@ -226,8 +228,8 @@ const SUPPORT_EMAIL = 'support@refresh.health';
         <strong>Google Gemini</strong> to be turned into text, or to a computer
         at the practice itself. The draft note is written by Google Gemini, and
         the clinician checks and corrects it before it becomes part of the record.
-        <strong>Visit recordings and their transcripts are deleted from our
-        storage after seven days.</strong></li>
+        <strong>Visit recordings and their transcripts are currently deleted
+        from our storage after seven days.</strong></li>
       <li><strong>Dictation.</strong> A clinician can dictate into a note. The
         words are turned into text by Google Gemini or by a computer at the
         practice, depending on the practice&rsquo;s setting.</li>
@@ -243,9 +245,8 @@ const SUPPORT_EMAIL = 'support@refresh.health';
     </ul>
 
     <p>The staff app uses the camera to scan a sign-in code shown on the web and
-      to photograph papers, and the camera and microphone for visit recordings,
-      dictation and, where the practice offers them, live video visits, which are
-      not recorded.</p>
+      to photograph papers, and the microphone for visit recordings and
+      dictation.</p>
 
     <h2>AI features, and when they are off</h2>
 
@@ -297,8 +298,8 @@ const SUPPORT_EMAIL = 'support@refresh.health';
     <p>Your information is held on servers we operate at <strong>Amazon Web
       Services in Northern Virginia, United States</strong>, and it is stored
       there. When a feature the practice has chosen sends part of it to Google
-      Gemini or Deepgram, they process that part to produce the result, as
-      described above, and it is otherwise stored nowhere else.</p>
+      Gemini or Deepgram, they process that part, as our service providers, to
+      produce the result described above.</p>
 
     <p>Amazon acts as our sub-processor under a written agreement: it stores and
       moves the information and makes no use of it. Information is encrypted
@@ -314,9 +315,9 @@ const SUPPORT_EMAIL = 'support@refresh.health';
         <tr><td>Your healthcare practice</td><td>They are treating you. Your measurements appear in your medical record.</td></tr>
         <tr><td>Refresh Health</td><td>We run the software for them, on their instructions.</td></tr>
         <tr><td>Amazon Web Services</td><td>They host our servers, in the United States, and make no use of what is on them.</td></tr>
-        <tr><td>Google (Gemini)</td><td>Only where the practice has turned the feature on: reading a photo of a device&rsquo;s screen, transcribing a visit recording or a dictation, writing a draft note, and answering a clinician&rsquo;s question. Google processes what it is sent to produce that result for us.</td></tr>
-        <tr><td>Deepgram</td><td>Only where the practice has chosen it: turning a visit recording into text.</td></tr>
-        <tr><td>Apple and Google notification services</td><td>They deliver the apps&rsquo; notifications to the phone. A notification carries no medical details.</td></tr>
+        <tr><td>Google (Gemini)</td><td>Only where the practice has turned the feature on: reading a photo of a device&rsquo;s screen, transcribing a visit recording or a dictation, writing a draft note, and answering a clinician&rsquo;s question. Google acts as our service provider and is sent only what the feature needs.</td></tr>
+        <tr><td>Deepgram</td><td>Only where the practice has chosen it: turning a visit recording into text. Deepgram acts as our service provider.</td></tr>
+        <tr><td>Apple and Google notification services</td><td>They deliver the staff app&rsquo;s notifications to the phone. A notification carries no patient name and no medical details.</td></tr>
         <tr><td>Formspree</td><td>They deliver messages sent through the contact form on this website. They receive nothing from the apps.</td></tr>
         <tr><td><strong>Anyone else</strong></td><td><strong>No one</strong>, except where the law compels us. Your health information is never sold, rented, or used for advertising.</td></tr>
       </tbody>
@@ -328,8 +329,8 @@ const SUPPORT_EMAIL = 'support@refresh.health';
       medical record, and your practice keeps that record for as long as the law
       requires them to.</p>
 
-    <p>Visit recordings, and the transcripts made from them, are deleted from our
-      storage after <strong>seven days</strong>. The note the clinician signs
+    <p>Visit recordings, and the transcripts made from them, are currently
+      deleted from our storage after <strong>seven days</strong>. The note the clinician signs
       stays in the record.</p>
 
     <p>The sign-in and access records described above are kept for <strong>six
@@ -364,10 +365,10 @@ const SUPPORT_EMAIL = 'support@refresh.health';
       phone, and a staff member&rsquo;s when the practice adds them.</p>
 
     <ul>
-      <li><strong>Patients.</strong> To stop the app at once, tap
-        <strong>Disconnect this phone</strong> in the app. That ends the
-        phone&rsquo;s connection to your record and deletes from the phone what
-        it was holding. To close your account altogether, ask your practice, or
+      <li><strong>Patients.</strong> To stop the app at once on iPhone, tap
+        <strong>Disconnect this phone</strong> at the foot of the Connect screen.
+        That ends the phone&rsquo;s connection to your record. On Android, ask
+        your practice to disconnect your phone. To close your account altogether, ask your practice, or
         write to <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> from any
         address and we will pass your request to your practice and help them
         carry it out.</li>
@@ -422,7 +423,7 @@ const SUPPORT_EMAIL = 'support@refresh.health';
     <p><strong>24 December 2026:</strong> added the staff app; visit recording,
       dictation and the AI features, and the companies that process them
       (Google Gemini and Deepgram); the patient app&rsquo;s photo reading,
-      camera, microphone and notifications; the full list of measurements read
+      camera and microphone; the full list of measurements read
       from Apple Health and Health Connect; how to close an account; and that
       the apps are not directed to children.</p>
 
